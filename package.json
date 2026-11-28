@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
+    "google-auth-library": "^11.3.4",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.81.0",
     "next": "^15.5.0",

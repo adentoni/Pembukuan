@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DEMO_SESSION_KEY } from "@/lib/demo-session";
 
@@ -43,6 +43,23 @@ export default function LoginPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [authError, setAuthError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const googleError = params.get("googleError");
+    if (!googleError) return;
+
+    const messages: Record<string, string> = {
+      cancelled: "Login Google dibatalkan.",
+      configuration: "Login Google belum dikonfigurasi.",
+      failed: "Login Google gagal. Silakan coba lagi.",
+      not_allowed: "Akun Google ini belum diizinkan.",
+      session_storage: "Sesi login tidak dapat disimpan di browser.",
+      state: "Sesi login Google kedaluwarsa. Silakan coba lagi.",
+    };
+    setAuthError(messages[googleError] ?? "Login Google gagal. Silakan coba lagi.");
+    window.history.replaceState({}, "", window.location.pathname);
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -243,6 +260,37 @@ export default function LoginPage() {
               >
                 {isSubmitting ? "Memeriksa..." : "Login"}
               </button>
+
+              <div className="flex items-center gap-3 text-xs text-slate-400">
+                <span aria-hidden="true" className="h-px flex-1 bg-slate-200" />
+                <span>atau</span>
+                <span aria-hidden="true" className="h-px flex-1 bg-slate-200" />
+              </div>
+
+              <a
+                href="/api/auth/google"
+                className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
+                  <path
+                    fill="#4285F4"
+                    d="M23.49 12.27c0-.78-.07-1.53-.2-2.27H12v4.51h6.44a5.5 5.5 0 0 1-2.39 3.58v2.99h3.87c2.27-2.09 3.57-5.17 3.57-8.81Z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.24 0 5.95-1.08 7.93-2.92l-3.87-2.99c-1.08.72-2.45 1.14-4.06 1.14-3.12 0-5.76-2.11-6.71-4.95H1.29v3.09A12 12 0 0 0 12 24Z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.29 14.28a7.2 7.2 0 0 1 0-4.56V6.63H1.29a12 12 0 0 0 0 10.74l4-3.09Z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.77c1.77 0 3.36.61 4.61 1.81l3.45-3.45C17.94 1.19 15.23 0 12 0A12 12 0 0 0 1.29 6.63l4 3.09c.95-2.84 3.59-4.95 6.71-4.95Z"
+                  />
+                </svg>
+                Masuk dengan Google
+              </a>
 
               {authError && (
                 <p
