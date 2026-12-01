@@ -28,7 +28,72 @@ export function RecentTransactions({
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      <ul className="divide-y divide-slate-100 md:hidden">
+        {transactions.length === 0 ? (
+          <li className="px-4 py-10 text-center">
+            <p className="text-sm font-semibold text-slate-700">
+              Belum ada transaksi
+            </p>
+            <p className="mt-1 text-xs text-slate-400">
+              Transaksi yang dicatat akan muncul di sini.
+            </p>
+          </li>
+        ) : (
+          transactions.map((transaction) => {
+            const isIncome = transaction.type === "Pemasukan";
+            const TypeIcon = isIncome ? ArrowDownRight : ArrowUpRight;
+            const StatusIcon =
+              transaction.status === "Berhasil" ? CircleCheck : Clock3;
+
+            return (
+              <li
+                key={transaction.id}
+                className="flex items-start gap-3 px-4 py-4"
+              >
+                <span
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${
+                    isIncome
+                      ? "bg-emerald-50 text-emerald-700"
+                      : "bg-amber-50 text-amber-700"
+                  }`}
+                >
+                  <TypeIcon aria-hidden="true" size={17} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="truncate text-sm font-semibold text-slate-700">
+                      {transaction.description}
+                    </p>
+                    <p
+                      className={`shrink-0 text-xs font-semibold ${
+                        isIncome ? "text-emerald-700" : "text-slate-700"
+                      }`}
+                    >
+                      {isIncome ? "+" : "−"}
+                      {formatRupiah(transaction.amount)}
+                    </p>
+                  </div>
+                  <p className="mt-1 truncate text-xs text-slate-500">
+                    {transaction.category} · {transaction.date}
+                  </p>
+                  <span
+                    className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-medium ${
+                      transaction.status === "Berhasil"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-amber-50 text-amber-700"
+                    }`}
+                  >
+                    <StatusIcon aria-hidden="true" size={12} />
+                    {transaction.status}
+                  </span>
+                </div>
+              </li>
+            );
+          })
+        )}
+      </ul>
+
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[790px] text-left">
           <caption className="sr-only">Daftar transaksi terbaru</caption>
           <thead>

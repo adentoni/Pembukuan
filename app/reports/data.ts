@@ -13,13 +13,6 @@ export type DateRange = {
   end: string;
 };
 
-export type ReportChartPoint = {
-  label: string;
-  income: number;
-  expense: number;
-  balance: number;
-};
-
 export function toISODate(date: Date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -154,83 +147,6 @@ export function getRunningBalanceRows(
       return { ...transaction, balance };
     })
     .reverse();
-}
-
-export function getReportChartData(
-  range: DateRange,
-  sourceTransactions: FinanceTransaction[],
-): ReportChartPoint[] {
-  const periodTransactions = filterTransactionsByRange(
-    sourceTransactions,
-    range,
-  );
-  const start = parseISODate(range.start);
-  const end = parseISODate(range.end);
-  const dayCount = Math.floor((end.getTime() - start.getTime()) / 86_400_000) + 1;
-  const useDailyBuckets = dayCount <= 31;
-  const buckets = new Map<string, ReportChartPoint>();
-  const initialBalance = sourceTransactions
-    .filter((transaction) => transaction.date < range.start)
-    .reduce(
-      (balance, transaction) =>
-        balance +
-        (transaction.type === "Pemasukan"
-          ? transaction.amount
-          : -transaction.amount),
-      0,
-    );
-
-  if (useDailyBuckets) {
-    for (let date = new Date(start); date <= end; date.setDate(date.getDate() + 1)) {
-      const dateKey = toISODate(date);
-      buckets.set(dateKey, {
-        label: new Intl.DateTimeFormat("id-ID", {
-          day: "numeric",
-          month: "short",
-        }).format(date),
-        income: 0,
-        expense: 0,
-        balance: 0,
-      });
-    }
-  } else {
-    for (
-      let date = new Date(start.getFullYear(), start.getMonth(), 1);
-      date <= end;
-      date.setMonth(date.getMonth() + 1)
-    ) {
-      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
-      buckets.set(key, {
-        label: new Intl.DateTimeFormat("id-ID", { month: "short", year: "2-digit" }).format(date),
-        income: 0,
-        expense: 0,
-        balance: 0,
-      });
-    }
-  }
-
-  for (const transaction of periodTransactions) {
-    const key = useDailyBuckets
-      ? transaction.date
-      : transaction.date.slice(0, 7);
-    const bucket = buckets.get(key);
-    if (!bucket) continue;
-
-    if (transaction.type === "Pemasukan") {
-      bucket.income += transaction.amount;
-    } else {
-      bucket.expense += transaction.amount;
-    }
-  }
-
-  let balance = initialBalance;
-  for (const [key, bucket] of buckets) {
-    balance += bucket.income - bucket.expense;
-    bucket.balance = balance;
-    buckets.set(key, bucket);
-  }
-
-  return Array.from(buckets.values());
 }
 
 export function getExpenseCategoryTotals(transactions: FinanceTransaction[]) {

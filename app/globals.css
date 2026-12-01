@@ -22,88 +22,84 @@ input {
 }
 
 ::selection {
-  background: #ccebd8;
-  color: #14532d;
+  background: #b7e6f7;
+  color: #123b5d;
 }
 
 .login-theme {
   color-scheme: light;
   background:
-    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.14), transparent 22rem),
-    linear-gradient(145deg, #f7fbff, #edf6fc);
+    radial-gradient(circle at 16% 12%, rgba(64, 164, 220, 0.24), transparent 24rem),
+    linear-gradient(145deg, #0b2039, #123b60 56%, #0c2b49);
 }
 
 .login-theme section {
-  border-color: #d7e7f2;
-  box-shadow: 0 24px 80px -40px rgba(7, 48, 82, 0.28);
+  border-color: #d9e7ef;
+  background-color: #eef4f7;
+  box-shadow: 0 30px 90px -38px rgba(2, 14, 30, 0.62);
 }
 
 .login-theme .bg-emerald-700 {
-  background: linear-gradient(135deg, #1679aa, #168fbd);
+  background: linear-gradient(135deg, #126b9a, #35a8d7);
 }
 
 .login-theme [class~="hover:bg-emerald-800"]:hover {
-  background: #116b99;
+  background: #105d87;
 }
 
 .login-theme .text-emerald-700,
 .login-theme .text-emerald-800 {
-  color: #1679aa;
+  color: #1479a5;
 }
 
 .login-theme .text-slate-700,
 .login-theme .text-slate-800,
 .login-theme .text-slate-900 {
-  color: #14344a;
+  color: #15324a;
 }
 
 .login-theme input {
-  border-color: #d5e4ee;
+  border-color: #cfdee8;
 }
 
 .login-theme input:focus {
-  border-color: #168fbd;
-  box-shadow: 0 0 0 4px rgba(22, 143, 189, 0.1);
+  border-color: #218ebc;
+  box-shadow: 0 0 0 4px rgba(34, 144, 190, 0.13);
 }
 
 .login-theme input[type="checkbox"] {
-  accent-color: #1679aa;
+  accent-color: #1682b2;
 }
 
 .finance-theme {
+  --finance-ink: #14314b;
+  --finance-muted: #60798f;
+  --finance-blue: #1d8fbe;
   min-height: 100vh;
-  color: #eaf4fb;
-  color-scheme: dark;
+  color-scheme: light;
+  color: #e8f2f8;
   background:
-    radial-gradient(
-      circle at 8% 0%,
-      rgba(41, 126, 181, 0.24),
-      transparent 34rem
-    ),
-    radial-gradient(
-      circle at 100% 16%,
-      rgba(21, 129, 154, 0.18),
-      transparent 30rem
-    ),
-    linear-gradient(145deg, #071a2d, #0b2740 55%, #071d31);
+    radial-gradient(circle at 10% 0%, rgba(50, 124, 177, 0.28), transparent 32rem),
+    radial-gradient(circle at 95% 16%, rgba(39, 144, 176, 0.18), transparent 30rem),
+    linear-gradient(145deg, #091d34, #123b60 54%, #0a2744);
 }
 
 .finance-theme .bg-white,
 .finance-theme [class~="bg-white/95"],
 .finance-theme [class~="bg-white/90"],
 .finance-theme [class~="bg-white/80"] {
-  background-color: rgba(14, 38, 62, 0.86);
-  backdrop-filter: blur(16px);
+  background-color: #edf3f7;
+  backdrop-filter: blur(14px);
 }
 
 .finance-theme .bg-slate-50,
 .finance-theme [class~="bg-slate-50/60"],
 .finance-theme [class~="bg-slate-50/70"] {
-  background-color: rgba(71, 117, 151, 0.14);
+  background-color: #e5edf3;
 }
 
 .finance-theme .bg-slate-100 {
-  background-color: rgba(91, 143, 177, 0.2);
+  background-color: #dce7ef;
 }
 
 .finance-theme .bg-emerald-50,
@@ -111,23 +107,25 @@ input {
 .finance-theme .bg-teal-50,
 .finance-theme .bg-sky-50,
 .finance-theme .bg-lime-50 {
-  background-color: rgba(42, 153, 197, 0.16);
+  background-color: #e1f1f6;
 }
 
 .finance-theme .bg-emerald-100,
 .finance-theme .bg-teal-100,
 .finance-theme .bg-sky-100 {
-  background-color: rgba(52, 164, 210, 0.25);
+  background-color: #c9e7f1;
 }
 
 .finance-theme .bg-amber-50,
 .finance-theme .bg-orange-50,
-.finance-theme .bg-yellow-50 {
-  background-color: rgba(194, 139, 54, 0.17);
+.finance-theme .bg-yellow-50,
+.finance-theme .bg-red-50 {
+  background-color: #f7eee2;
 }
 
-.finance-theme .bg-red-50 {
-  background-color: rgba(190, 69, 82, 0.18);
+.finance-theme .bg-amber-100,
+.finance-theme .bg-orange-100 {
+  background-color: #f0dfc9;
 }
 
 .finance-theme .border-slate-100,
@@ -135,36 +133,36 @@ input {
 .finance-theme [class~="border-slate-200/80"],
 .finance-theme [class~="border-slate-200/60"],
 .finance-theme .border-white {
-  border-color: rgba(163, 205, 230, 0.17);
+  border-color: #d3e0e9;
 }
 
 .finance-theme .divide-slate-100 > :not(:last-child) {
-  border-color: rgba(163, 205, 230, 0.14);
+  border-color: #d9e4ec;
 }
 
 .finance-theme .text-slate-300 {
-  color: #c7d9e7;
+  color: #8499aa;
 }
 
 .finance-theme .text-slate-400 {
-  color: #9fb8cb;
+  color: #71879a;
 }
 
 .finance-theme .text-slate-500 {
-  color: #aec4d5;
+  color: #60798f;
 }
 
 .finance-theme .text-slate-600 {
-  color: #c1d3e1;
+  color: #4a6379;
 }
 
 .finance-theme .text-slate-700 {
-  color: #d7e6f1;
+  color: #304c64;
 }
 
 .finance-theme .text-slate-800,
 .finance-theme .text-slate-900 {
-  color: #f2f8fc;
+  color: #14314b;
 }
 
 .finance-theme .text-emerald-600,
@@ -173,61 +171,170 @@ input {
 .finance-theme .text-emerald-900,
 .finance-theme .text-teal-700,
 .finance-theme .text-sky-700 {
-  color: #73c9ec;
+  color: #147ba6;
 }
 
 .finance-theme .text-emerald-100,
 .finance-theme .text-emerald-50 {
-  color: #c9efff;
+  color: #d5f1fb;
 }
 
 .finance-theme .text-amber-700,
 .finance-theme .text-amber-800,
 .finance-theme .text-orange-700 {
-  color: #ffd28b;
+  color: #956324;
 }
 
 .finance-theme .text-red-600,
 .finance-theme .text-red-700,
 .finance-theme .text-red-800 {
-  color: #ff9ca7;
+  color: #a64b51;
 }
 
 .finance-theme .bg-emerald-700 {
-  background: linear-gradient(135deg, #1682b8, #159ecb);
+  background: linear-gradient(135deg, #126d9c, #32a6d4);
 }
 
 .finance-theme [class~="hover:bg-emerald-800"]:hover {
-  background: #11739f;
+  background: #105d87;
 }
 
 .finance-theme [class~="hover:bg-emerald-50"]:hover,
 .finance-theme [class~="hover:bg-slate-50"]:hover {
-  background-color: rgba(62, 151, 194, 0.2);
+  background-color: #dceaf2;
 }
 
 .finance-theme .shadow-sm,
 .finance-theme .shadow-md,
 .finance-theme .shadow-lg {
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 14px 36px rgba(2, 14, 30, 0.16);
 }
 
 .finance-theme input,
 .finance-theme select,
 .finance-theme textarea {
-  color: #edf7ff;
+  color: #193852;
 }
 
 .finance-theme input::placeholder,
 .finance-theme textarea::placeholder {
-  color: #8eabc0;
+  color: #879aaa;
 }
 
 .finance-theme option {
-  color: #edf7ff;
-  background: #102b45;
+  color: #193852;
+  background: #edf3f7;
 }
 
 .finance-theme header {
-  border-color: rgba(163, 205, 230, 0.16);
+  border-color: rgba(179, 209, 229, 0.16);
+  background-color: rgba(10, 31, 53, 0.9);
+  color: #e8f2f8;
+}
+
+.finance-theme header[class~="bg-white/95"] {
+  background-color: rgba(10, 31, 53, 0.9);
+}
+
+.finance-theme header .text-slate-400,
+.finance-theme header .text-slate-500,
+.finance-theme header .text-slate-600,
+.finance-theme header .text-slate-700,
+.finance-theme header .text-slate-800,
+.finance-theme header .text-slate-900 {
+  color: #d8e7f1;
+}
+
+.finance-theme header .border-slate-100,
+.finance-theme header .border-slate-200 {
+  border-color: rgba(179, 209, 229, 0.18);
+}
+
+.finance-theme header .bg-emerald-100 {
+  background-color: #c9e7f1;
+}
+
+.finance-theme header .bg-emerald-100 .text-emerald-800 {
+  color: #145270;
+}
+
+.finance-theme aside.bg-white {
+  border-color: rgba(179, 209, 229, 0.16);
+  background: linear-gradient(180deg, #123657, #0b2643);
+}
+
+.finance-theme aside .border-slate-100 {
+  border-color: rgba(179, 209, 229, 0.15);
+}
+
+.finance-theme aside .text-slate-400 {
+  color: #91abc0;
+}
+
+.finance-theme aside .text-slate-500,
+.finance-theme aside .text-slate-600,
+.finance-theme aside .text-slate-700,
+.finance-theme aside .text-slate-800,
+.finance-theme aside .text-slate-900 {
+  color: #d7e6f1;
+}
+
+.finance-theme aside .text-emerald-800,
+.finance-theme aside .text-emerald-900 {
+  color: #d9f2fc;
+}
+
+.finance-theme aside [aria-current="page"] {
+  background-color: rgba(67, 159, 204, 0.2);
+}
+
+.finance-theme aside [class~="bg-emerald-50/80"] {
+  background-color: rgba(64, 147, 190, 0.16);
+}
+
+.finance-theme aside [class~="text-emerald-800/75"] {
+  color: #b9d7e8;
+}
+
+.finance-theme aside [class~="hover:bg-slate-50"]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.finance-theme aside [class~="hover:bg-red-50"]:hover {
+  background-color: rgba(224, 105, 113, 0.14);
+}
+
+.finance-theme main > div:first-child h1,
+.finance-theme main > div:first-child h2 {
+  color: #f0f6fb;
+}
+
+.finance-theme main > div:first-child .text-slate-400 {
+  color: #a7bdcd;
+}
+
+.finance-theme main > div:first-child .text-slate-500 {
+  color: #b7c9d7;
+}
+
+.finance-theme main > div:first-child .text-slate-600,
+.finance-theme main > div:first-child .text-slate-700,
+.finance-theme main > div:first-child .text-slate-800,
+.finance-theme main > div:first-child .text-slate-900 {
+  color: #edf5fa;
+}
+
+.finance-theme main > div:first-child .text-emerald-700 {
+  color: #7bcdea;
+}
+
+.finance-theme main > p.text-slate-400,
+.finance-theme > p.text-slate-500 {
+  color: #a7bdcd;
+}
+
+.finance-theme main .bg-white h1,
+.finance-theme main .bg-white h2,
+.finance-theme main .bg-white h3 {
+  color: #14314b;
 }

@@ -7,11 +7,11 @@ import {
   ArrowDownWideNarrow,
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Briefcase,
   CalendarDays,
   Car,
-  ChartNoAxesCombined,
   ChevronRight,
   CircleDollarSign,
   Droplets,
@@ -89,7 +89,7 @@ const categoryIconMap: Record<CategoryIconKey, LucideIcon> = {
   cart: ShoppingCart,
   gift: Gift,
   sparkles: Sparkles,
-  trend: ChartNoAxesCombined,
+  trend: ArrowUpRight,
   wallet: Wallet,
   utensils: Utensils,
   car: Car,
@@ -440,7 +440,7 @@ export default function CategoriesPage() {
 
           <section
             aria-label="Ringkasan kategori"
-            className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+            className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 [&>article:last-child]:col-span-2 xl:[&>article:last-child]:col-span-1"
           >
             <SummaryCard
               title="Total seluruh kategori"

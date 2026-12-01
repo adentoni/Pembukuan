@@ -42,50 +42,40 @@ export function ExpenseCategorySummary({
             </div>
           </div>
 
-          <div className="mt-5 space-y-4">
-            {categories.map((category) => {
+          <ul className="mt-4 divide-y divide-slate-100">
+            {categories.map((category, index) => {
               const percentage = total
                 ? (category.amount / total) * 100
                 : 0;
 
               return (
-                <div key={category.id}>
-                  <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
-                    <span className="flex min-w-0 items-center gap-2 font-medium text-slate-600">
-                      <span
-                        aria-hidden="true"
-                        className="size-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: category.color }}
-                      />
-                      <span className="truncate">{category.name}</span>
+                <li
+                  key={category.id}
+                  className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-500">
+                      {index + 1}
                     </span>
-                    <span className="shrink-0 text-slate-500">
-                      {percentage.toLocaleString("id-ID", {
-                        maximumFractionDigits: 1,
-                      })}
-                      %
-                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-semibold text-slate-700">
+                        {category.name}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-slate-400">
+                        {percentage.toLocaleString("id-ID", {
+                          maximumFractionDigits: 1,
+                        })}
+                        % dari pengeluaran
+                      </p>
+                    </div>
                   </div>
-                  <div
-                    className="h-1.5 overflow-hidden rounded-full bg-slate-100"
-                    role="img"
-                    aria-label={`${category.name}: ${percentage.toLocaleString(
-                      "id-ID",
-                      { maximumFractionDigits: 1 },
-                    )}%`}
-                  >
-                    <div
-                      className="h-full rounded-full transition-all duration-500"
-                      style={{
-                        width: `${percentage}%`,
-                        backgroundColor: category.color,
-                      }}
-                    />
-                  </div>
-                </div>
+                  <p className="shrink-0 text-xs font-semibold text-slate-800">
+                    {formatRupiah(category.amount)}
+                  </p>
+                </li>
               );
             })}
-          </div>
+          </ul>
 
           <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
             <p className="text-xs font-medium text-slate-500">

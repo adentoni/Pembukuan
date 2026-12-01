@@ -422,7 +422,7 @@ export default function SettingsPage() {
             <nav
               aria-label="Bagian pengaturan"
               role="tablist"
-              className="flex gap-2 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white p-2 shadow-sm lg:flex-col lg:self-start"
+              className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-200/80 bg-white p-2 shadow-sm lg:flex lg:flex-col lg:self-start"
             >
               {settingsSections.map(({ id, label, description, icon: Icon }) => (
                 <button
@@ -436,14 +436,14 @@ export default function SettingsPage() {
                     setActiveSection(id);
                     setNotice(null);
                   }}
-                  className={`flex min-w-[190px] items-center gap-3 rounded-xl px-3 py-3 text-left transition lg:min-w-0 ${
+                  className={`flex min-w-0 items-center gap-2 rounded-xl px-2 py-3 text-left transition sm:gap-3 sm:px-3 lg:min-w-0 ${
                     activeSection === id
                       ? "bg-emerald-50 text-emerald-800"
                       : "text-slate-600 hover:bg-slate-50"
                   }`}
                 >
                   <span
-                    className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-lg sm:size-9 ${
                       activeSection === id
                         ? "bg-white text-emerald-700"
                         : "bg-slate-100 text-slate-500"
@@ -452,7 +452,7 @@ export default function SettingsPage() {
                     <Icon size={17} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block whitespace-nowrap text-xs font-semibold">
+                    <span className="block text-[11px] font-semibold leading-tight sm:text-xs">
                       {label}
                     </span>
                     <span className="mt-1 hidden text-[10px] text-slate-400 lg:block">
@@ -641,23 +641,6 @@ export default function SettingsPage() {
                         >
                           {passwordStrength}
                         </span>
-                      </div>
-                      <div
-                        aria-label={`Kekuatan password: ${passwordScore} dari ${passwordRules.length}`}
-                        className="mt-3 grid grid-cols-5 gap-1.5"
-                      >
-                        {passwordRules.map((rule, index) => (
-                          <span
-                            key={rule.label}
-                            className={`h-1.5 rounded-full ${
-                              index < passwordScore
-                                ? passwordScore === passwordRules.length
-                                  ? "bg-emerald-500"
-                                  : "bg-amber-400"
-                                : "bg-slate-100"
-                            }`}
-                          />
-                        ))}
                       </div>
                       <ul className="mt-3 grid gap-2 text-xs text-slate-500 sm:grid-cols-2">
                         {passwordRules.map((rule) => {

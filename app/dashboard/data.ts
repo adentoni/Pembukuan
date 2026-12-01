@@ -13,21 +13,13 @@ export type Transaction = {
   status: TransactionStatus;
 };
 
-export type MonthlyFinance = {
-  month: string;
-  income: number;
-  expense: number;
-};
-
 export type ExpenseCategory = {
   id: string;
   name: string;
   amount: number;
-  color: string;
 };
 
 export type DashboardData = {
-  monthlyFinance: MonthlyFinance[];
   expenseCategories: ExpenseCategory[];
   recentTransactions: Transaction[];
   dashboardTotals: {
@@ -35,10 +27,12 @@ export type DashboardData = {
     expense: number;
     transactionCount: number;
   };
-  currentDemoMonthTotals: MonthlyFinance;
+  currentDemoMonthTotals: {
+    month: string;
+    income: number;
+    expense: number;
+  };
 };
-
-const categoryColors = ["#4bb7e5", "#70d0d5", "#598bc5", "#9a91df", "#55c1a9"];
 
 export function getDashboardData(
   transactions: FinanceTransaction[],
@@ -47,36 +41,12 @@ export function getDashboardData(
     right.date.localeCompare(left.date),
   );
   const currentDate = new Date();
-
-  const monthlyFinance = Array.from({ length: 12 }, (_, index) => {
-    const monthDate = new Date(
-      currentDate.getFullYear(),
-      currentDate.getMonth() - (11 - index),
-      1,
+  const currentMonthTransactions = transactions.filter((transaction) => {
+    const date = new Date(`${transaction.date}T12:00:00`);
+    return (
+      date.getFullYear() === currentDate.getFullYear() &&
+      date.getMonth() === currentDate.getMonth()
     );
-    const monthTransactions = transactions.filter((transaction) => {
-      const date = new Date(`${transaction.date}T12:00:00`);
-      return (
-        date.getFullYear() === monthDate.getFullYear() &&
-        date.getMonth() === monthDate.getMonth()
-      );
-    });
-
-    return {
-      month: new Intl.DateTimeFormat("id-ID", { month: "short" }).format(
-        monthDate,
-      ),
-      income: monthTransactions.reduce(
-        (sum, transaction) =>
-          transaction.type === "Pemasukan" ? sum + transaction.amount : sum,
-        0,
-      ),
-      expense: monthTransactions.reduce(
-        (sum, transaction) =>
-          transaction.type === "Pengeluaran" ? sum + transaction.amount : sum,
-        0,
-      ),
-    };
   });
 
   const categoryTotals = transactions.reduce<Map<string, number>>(
@@ -94,11 +64,10 @@ export function getDashboardData(
 
   const expenseCategories: ExpenseCategory[] = Array.from(
     categoryTotals,
-    ([name, amount], index) => ({
+    ([name, amount]) => ({
       id: name.toLocaleLowerCase("id").replace(/\s+/g, "-"),
       name,
       amount,
-      color: categoryColors[index % categoryColors.length],
     }),
   ).sort((left, right) => right.amount - left.amount);
 
@@ -133,16 +102,25 @@ export function getDashboardData(
   };
 
   return {
-    monthlyFinance,
     expenseCategories,
     recentTransactions,
     dashboardTotals,
-    currentDemoMonthTotals:
-      monthlyFinance[monthlyFinance.length - 1] ?? {
-        month: "",
-        income: 0,
-        expense: 0,
-      },
+    currentDemoMonthTotals: {
+      month: new Intl.DateTimeFormat("id-ID", {
+        month: "long",
+        year: "numeric",
+      }).format(currentDate),
+      income: currentMonthTransactions.reduce(
+        (sum, transaction) =>
+          transaction.type === "Pemasukan" ? sum + transaction.amount : sum,
+        0,
+      ),
+      expense: currentMonthTransactions.reduce(
+        (sum, transaction) =>
+          transaction.type === "Pengeluaran" ? sum + transaction.amount : sum,
+        0,
+      ),
+    },
   };
 }
 
@@ -151,10 +129,4 @@ export const formatRupiah = (amount: number) =>
     style: "currency",
     currency: "IDR",
     maximumFractionDigits: 0,
-  }).format(amount);
-
-export const formatCompactRupiah = (amount: number) =>
-  new Intl.NumberFormat("id-ID", {
-    notation: "compact",
-    maximumFractionDigits: 1,
   }).format(amount);

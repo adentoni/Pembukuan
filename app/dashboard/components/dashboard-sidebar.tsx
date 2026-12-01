@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {
-  BarChart3,
+  FileText,
   LayoutDashboard,
   LogOut,
   Settings,
@@ -10,6 +10,7 @@ import {
   TrendingDown,
   TrendingUp,
   X,
+  Wallet,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -35,7 +36,7 @@ const navigationItems: {
   { label: "Pemasukan", icon: TrendingUp, href: "/income" },
   { label: "Pengeluaran", icon: TrendingDown, href: "/expenses" },
   { label: "Kategori", icon: Tag, href: "/categories" },
-  { label: "Laporan Keuangan", icon: BarChart3, href: "/reports" },
+  { label: "Laporan Keuangan", icon: FileText, href: "/reports" },
   { label: "Pengaturan", icon: Settings, href: "/settings" },
 ];
 
@@ -68,7 +69,7 @@ export function DashboardSidebar({
             className="flex items-center gap-3"
           >
             <span className="flex size-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
-              <BarChart3 aria-hidden="true" size={21} />
+              <Wallet aria-hidden="true" size={21} />
             </span>
             <span className="text-sm font-bold tracking-[0.12em] text-slate-800">
               PEMBUKUAN

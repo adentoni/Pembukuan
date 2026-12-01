@@ -416,7 +416,7 @@ export default function ExpensesPage() {
 
           <section
             aria-label="Ringkasan pengeluaran"
-            className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+            className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4"
           >
             <SummaryCard
               title="Total seluruh pengeluaran"
@@ -787,32 +787,27 @@ export default function ExpensesPage() {
                 </div>
               )}
             </div>
-            <div className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {categorySummary.map(([category, amount]) => {
                 const percentage = totalExpense
                   ? Math.round((amount / totalExpense) * 100)
                   : 0;
                 return (
-                  <div key={category}>
-                    <div className="mb-2 flex items-center justify-between gap-3 text-xs">
-                      <span className="font-medium text-slate-600">{category}</span>
-                      <span className="text-slate-500">
-                        {formatRupiah(amount)} · {percentage}%
-                      </span>
+                  <div
+                    key={category}
+                    className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-4 py-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-slate-700">
+                        {category}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {percentage}% dari pengeluaran
+                      </p>
                     </div>
-                    <div
-                      role="progressbar"
-                      aria-label={`${category}: ${percentage}%`}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={percentage}
-                      className="h-2 overflow-hidden rounded-full bg-slate-100"
-                    >
-                      <div
-                        className="h-full rounded-full bg-orange-500 transition-all"
-                        style={{ width: `${percentage}%` }}
-                      />
-                    </div>
+                    <p className="shrink-0 text-sm font-semibold text-slate-800">
+                      {formatRupiah(amount)}
+                    </p>
                   </div>
                 );
               })}

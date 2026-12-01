@@ -1,14 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowDownRight,
   ArrowLeft,
   ArrowRight,
+  ArrowRightLeft,
   ArrowUpRight,
-  BarChart3,
   CalendarDays,
   ChevronRight,
   Download,
@@ -31,26 +30,10 @@ import {
   getDateRange,
   getExpenseCategoryTotals,
   getRangeSummary,
-  getReportChartData,
   getRunningBalanceRows,
   toISODate,
   type ReportPeriod,
 } from "./data";
-
-const ReportCharts = dynamic(
-  () => import("./report-charts").then((module) => module.ReportCharts),
-  {
-    ssr: false,
-    loading: () => (
-      <div
-        role="status"
-        className="flex min-h-[420px] items-center justify-center rounded-2xl border border-slate-200 bg-white text-sm text-slate-500"
-      >
-        Memuat grafik laporan...
-      </div>
-    ),
-  },
-);
 
 const pageSize = 10;
 
@@ -97,10 +80,6 @@ export default function ReportsPage() {
   );
   const summary = useMemo(
     () => getRangeSummary(range, transactions),
-    [range, transactions],
-  );
-  const chartData = useMemo(
-    () => getReportChartData(range, transactions),
     [range, transactions],
   );
   const categoryData = useMemo(
@@ -476,7 +455,7 @@ export default function ReportsPage() {
 
           <section
             aria-label="Ringkasan keuangan"
-            className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+            className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4"
           >
             <SummaryCard
               title="Total pemasukan"
@@ -496,7 +475,7 @@ export default function ReportsPage() {
               title="Selisih keuangan"
               value={formatRupiah(summary.difference)}
               caption="Pemasukan dikurangi pengeluaran"
-              icon={BarChart3}
+              icon={ArrowRightLeft}
               iconColor="bg-sky-50 text-sky-700"
             />
             <SummaryCard
@@ -508,9 +487,63 @@ export default function ReportsPage() {
             />
           </section>
 
-          <div className="mt-5">
-            <ReportCharts data={chartData} categories={categoryData} />
-          </div>
+          <section className="mt-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-slate-800">
+                  Pengeluaran berdasarkan kategori
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  Rincian kategori untuk periode {rangeLabel}
+                </p>
+              </div>
+              {categoryData.length > 0 && (
+                <p className="text-xs text-slate-500">
+                  Total{" "}
+                  <span className="font-semibold text-slate-800">
+                    {formatRupiah(summary.expense)}
+                  </span>
+                </p>
+              )}
+            </div>
+            {categoryData.length > 0 ? (
+              <ul className="mt-4 divide-y divide-slate-100">
+                {categoryData.map((category, index) => (
+                  <li
+                    key={category.name}
+                    className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs font-semibold text-slate-500">
+                        {index + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-slate-700">
+                          {category.name}
+                        </p>
+                        <p className="mt-0.5 text-xs text-slate-400">
+                          {summary.expense
+                            ? ((category.value / summary.expense) * 100).toLocaleString(
+                                "id-ID",
+                                { maximumFractionDigits: 1 },
+                              )
+                            : "0"}
+                          % dari pengeluaran
+                        </p>
+                      </div>
+                    </div>
+                    <p className="shrink-0 text-sm font-semibold text-slate-800">
+                      {formatRupiah(category.value)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 rounded-xl bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+                Belum ada pengeluaran pada periode ini.
+              </p>
+            )}
+          </section>
 
           <section className="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-5 sm:px-6">
@@ -637,7 +670,7 @@ export default function ReportsPage() {
                 ))
               ) : (
                 <div className="px-5 py-12 text-center">
-                  <BarChart3 className="mx-auto text-slate-300" size={25} />
+                  <FileText className="mx-auto text-slate-300" size={25} />
                   <p className="mt-3 text-sm font-semibold text-slate-700">
                     Tidak ada transaksi ditemukan
                   </p>
@@ -702,7 +735,7 @@ export default function ReportsPage() {
                   ) : (
                     <tr>
                       <td colSpan={7} className="px-5 py-14 text-center">
-                        <BarChart3 className="mx-auto text-slate-300" size={26} />
+                        <FileText className="mx-auto text-slate-300" size={26} />
                         <p className="mt-3 text-sm font-semibold text-slate-700">
                           Tidak ada transaksi ditemukan
                         </p>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { DEMO_SESSION_KEY } from "@/lib/demo-session";
 import { useFinanceStore } from "@/lib/finance-store";
@@ -21,22 +20,6 @@ import {
   formatRupiah,
   getDashboardData,
 } from "./data";
-
-const FinanceChart = dynamic(
-  () =>
-    import("./components/finance-chart").then((module) => module.FinanceChart),
-  {
-    ssr: false,
-    loading: () => (
-      <section
-        aria-label="Grafik arus kas"
-        className="flex min-h-[360px] items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-5 text-sm text-slate-500 shadow-sm"
-      >
-        Memuat grafik...
-      </section>
-    ),
-  },
-);
 
 function getGreeting(hour: number) {
   if (hour < 11) return "Selamat pagi";
@@ -170,7 +153,7 @@ export default function DashboardPage() {
 
           <section
             aria-label="Ringkasan keuangan"
-            className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+            className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4"
           >
             <SummaryCard
               title="Total saldo"
@@ -206,44 +189,59 @@ export default function DashboardPage() {
           </section>
 
           <section
-            aria-label="Grafik dan ringkasan bulanan"
-            className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)]"
+            aria-label="Ringkasan bulan ini dan kategori"
+            className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,1fr)]"
           >
-            <FinanceChart data={dashboardData.monthlyFinance} />
+            <article className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+              <div>
+                <h2 className="text-base font-bold text-slate-800">
+                  Ringkasan bulan ini
+                </h2>
+                <p className="mt-1 text-xs capitalize text-slate-500">
+                  {dashboardData.currentDemoMonthTotals.month}
+                </p>
+              </div>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl bg-emerald-50 p-4">
+                  <p className="text-xs font-medium text-emerald-800">
+                    Pemasukan
+                  </p>
+                  <p className="mt-2 text-lg font-bold text-emerald-800">
+                    {formatRupiah(dashboardData.currentDemoMonthTotals.income)}
+                  </p>
+                  <p className="mt-1 text-[11px] text-emerald-700/80">
+                    Dana yang diterima bulan ini
+                  </p>
+                </div>
+                <div className="rounded-xl bg-amber-50 p-4">
+                  <p className="text-xs font-medium text-amber-800">
+                    Pengeluaran
+                  </p>
+                  <p className="mt-2 text-lg font-bold text-amber-800">
+                    {formatRupiah(dashboardData.currentDemoMonthTotals.expense)}
+                  </p>
+                  <p className="mt-1 text-[11px] text-amber-700/80">
+                    Dana yang digunakan bulan ini
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 px-4 py-3">
+                <p className="text-xs font-medium text-slate-500">
+                  Sisa pemasukan bulan ini
+                </p>
+                <p className="text-sm font-bold text-slate-800">
+                  {formatRupiah(
+                    dashboardData.currentDemoMonthTotals.income -
+                      dashboardData.currentDemoMonthTotals.expense,
+                  )}
+                </p>
+              </div>
+            </article>
 
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
+            <div>
               <ExpenseCategorySummary
                 categories={dashboardData.expenseCategories}
               />
-
-              <div className="grid grid-cols-2 gap-4 xl:grid-cols-1">
-                <article className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
-                  <p className="text-xs font-medium text-slate-500">
-                    Pemasukan bulan ini
-                  </p>
-                  <p className="mt-3 text-lg font-bold text-emerald-700">
-                    {formatRupiah(
-                      dashboardData.currentDemoMonthTotals.income,
-                    )}
-                  </p>
-                  <p className="mt-1 text-[11px] text-slate-400">
-                    Total dana masuk
-                  </p>
-                </article>
-                <article className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
-                  <p className="text-xs font-medium text-slate-500">
-                    Pengeluaran bulan ini
-                  </p>
-                  <p className="mt-3 text-lg font-bold text-amber-700">
-                    {formatRupiah(
-                      dashboardData.currentDemoMonthTotals.expense,
-                    )}
-                  </p>
-                  <p className="mt-1 text-[11px] text-slate-400">
-                    Total dana keluar
-                  </p>
-                </article>
-              </div>
             </div>
           </section>
 
